@@ -1,4 +1,4 @@
-// The seed: puts the Campus Cycle example content into a new site's database, so the site has real
+// The seed: puts the StudieHub example content into a new site's database, so the site has real
 // pages and images to show from its very first day.
 //
 // It adds the example content ONCE PER DATABASE. After a run that finished without an error, it notes
@@ -34,7 +34,7 @@ import { CAMPUS_CYCLE, MADE_UP_DATA_NOTICE } from '../content/campus-cycle'
 import { PlainError } from '../lib/plainError'
 import { richText } from './richText'
 
-// true: a new site starts with the Campus Cycle example. Set it to false before your first deploy to
+// true: a new site starts with the StudieHub example. Set it to false before your first deploy to
 // start from an empty site (only the first editor is created) and add your own content in /admin. After
 // your first deploy, changing it changes nothing: delete the example records in /admin instead (they
 // do not come back).
@@ -86,28 +86,25 @@ const PHOTO_CREDITS = [
 
 export const PAGES = [
   {
-    title: 'Campus Cycle',
+    title: 'StudieHub',
     slug: 'home',
     // No word about the clinic's times here: it is not in the seed, and until you add it the home page
     // says "The repair clinic opens soon".
     intro:
-      'Campus Cycle is the bicycle repair service at the college. Bring your bicycle for a check or a repair.',
+      'Book a quiet study room or join a peer tutoring session in Ghent — calm spaces, good desks and support when you need it.',
     // No body: everything else on the home page comes from its own record: the clinic, and the pricing
     // rule from the Site facts global.
   },
   {
-    title: 'About Campus Cycle',
+    title: 'About StudieHub',
     slug: 'about',
     intro: 'Who we are, what we do and where to find us.',
     body: richText([
-      {
-        paragraph:
-          'Campus Cycle is a fictional bicycle repair service at a college. Two staff members run it.',
-      },
       { heading: 'Checks and repairs' },
       // No times here: the clinic's own page shows them from its record, once it is open.
       {
-        paragraph: 'Bring your bicycle for a check or a repair. When the repair clinic is open, you first book a time slot on its page.',
+        paragraph:
+          'StudieHub offers quiet study rooms and peer tutoring sessions for students in Ghent. Reserve a spot in advance, focus without distractions, and get practical study help from fellow students.',
       },
       { heading: 'Where to find us' },
       // A link, not the address: the Contact page shows the place from the Site facts global.
@@ -121,7 +118,10 @@ export const PAGES = [
           { text: credit.licence, url: credit.licenceUrl },
         ]),
       },
-      { paragraph: 'Each photo was resized from the original and is shared under its own licence, as listed.' },
+      {
+        paragraph:
+          'Each photo was resized from the original and is shared under its own licence, as listed.',
+      },
     ]),
   },
   {
@@ -190,7 +190,7 @@ function sameImage(stored: string | null | undefined, wanted: string): boolean {
 }
 
 /**
- * Adds the Campus Cycle example content that is missing, and leaves everything that exists alone.
+ * Adds the StudieHub example content that is missing, and leaves everything that exists alone.
  * Returns how many records it created and how many it found already there.
  *
  * `env` is where it looks for VERCEL and BLOB_READ_WRITE_TOKEN (normally process.env; a test can pass
@@ -281,7 +281,11 @@ export async function seed(
   } else {
     await payload.updateGlobal({
       slug: 'site-facts',
-      data: { pricingRule: CAMPUS_CYCLE.pricingRule, place: CAMPUS_CYCLE.place, email: CAMPUS_CYCLE.email },
+      data: {
+        pricingRule: CAMPUS_CYCLE.pricingRule,
+        place: CAMPUS_CYCLE.place,
+        email: CAMPUS_CYCLE.email,
+      },
       overrideAccess: true,
     })
     result.created += 1
